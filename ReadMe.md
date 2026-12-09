@@ -41,8 +41,8 @@ CREATE TABLE IF NOT EXISTS tasks (
 ### 3. Backend Setup
 1. Clone the repository and navigate to the project folder:
    ```bash
-   git clone <your-repo-url>
-   cd <your-repo-folder>
+   git clone https://github.com/Varun111102/Todo-List-Flask-Rest-API.git
+   cd Todo-List-Flask-Rest-API
    ```
 2. Create and activate a virtual environment:
    ```bash
