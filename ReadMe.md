@@ -88,3 +88,7 @@ CREATE TABLE IF NOT EXISTS tasks (
 | `PUT` | `/task/<id>` | Update a task's title or status |
 | `DELETE` | `/task/<id>` | Delete a task |
 
+## Architecture
+
+![Architecture Diagram](./diagram.png)
+
