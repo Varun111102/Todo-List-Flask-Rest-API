@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS tasks (
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph group_frontend["Frontend"]
     node_frontend_page["Todo Page<br/>[index.html]"]
     node_task_client["Task Client<br/>[script.js]"]
