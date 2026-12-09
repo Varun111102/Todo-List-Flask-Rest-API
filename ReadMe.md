@@ -90,5 +90,44 @@ CREATE TABLE IF NOT EXISTS tasks (
 
 ## Architecture
 
-![Architecture Diagram](./diagram.png)
+```mermaid
+flowchart LR
+  subgraph group_frontend["Frontend"]
+    node_frontend_page["Todo Page<br/>[index.html]"]
+    node_task_client["Task Client<br/>[script.js]"]
+  end
+
+  subgraph group_backend["Backend API"]
+    node_flask_api["Flask REST API<br/>[app.py]"]
+    node_db_connection["DB Connection<br/>[app.py]"]
+  end
+
+  subgraph group_data["Data Store"]
+    node_mysql_db[("MySQL Tasks DB<br/>[schema.sql]")]
+  end
+
+  node_user(("Browser User"))
+
+  node_user -->|"opens page"| node_frontend_page
+  node_frontend_page -.->|"loads scripts"| node_task_client
+  node_task_client -->|"renders tasks"| node_frontend_page
+  node_task_client -->|"fetch REST API"| node_flask_api
+  node_flask_api -->|"obtains connection"| node_db_connection
+  node_db_connection -->|"connects database"| node_mysql_db
+  node_flask_api -->|"executes SQL"| node_mysql_db
+
+  click node_frontend_page "https://github.com/Varun111102/Todo-List-Flask-Rest-API/blob/main/index.html"
+  click node_task_client "https://github.com/Varun111102/Todo-List-Flask-Rest-API/blob/main/script.js"
+  click node_flask_api "https://github.com/Varun111102/Todo-List-Flask-Rest-API/blob/main/app.py"
+  click node_db_connection "https://github.com/Varun111102/Todo-List-Flask-Rest-API/blob/main/app.py"
+  click node_mysql_db "https://github.com/Varun111102/Todo-List-Flask-Rest-API/blob/main/schema.sql"
+
+  classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+  class node_frontend_page,node_task_client,node_user toneBlue
+  class node_flask_api,node_db_connection toneAmber
+  class node_mysql_db toneMint
+```
+
 
